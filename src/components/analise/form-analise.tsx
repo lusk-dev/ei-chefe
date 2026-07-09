@@ -3,8 +3,7 @@ import { useRef, useState } from 'react';
 
 const WHATSAPP_PHONE = '5588999030508';
 const GTM_SEND_TO = 'AW-824780487/68QoCPeiz4sYEMfNpIkD';
-const WEB3FORMS_ACCESS_KEY = '4439a0bd-ebb2-47fa-ba1c-f855853a7410';
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL as string | undefined;
 
 const SEGMENTOS = [
   'Negócio local / Serviços',
@@ -31,26 +30,27 @@ declare global {
   }
 }
 
-export function buildWeb3FormsPayload(data: FormState) {
+export function buildAppsScriptPayload(data: FormState) {
   return {
-    access_key: WEB3FORMS_ACCESS_KEY,
-    subject: 'Nova solicitação - Análise Gratuita | Ei Chefe Ads',
-    name: data.nome.trim(),
-    empresa: data.empresa.trim() || 'Não informado',
-    phone: data.telefone.trim(),
-    segmento: data.segmento || 'Não informado',
-    message: data.descricao.trim() || 'Não informado',
+    nome: data.nome.trim(),
+    empresa: data.empresa.trim(),
+    telefone: data.telefone.trim(),
+    segmento: data.segmento,
+    descricao: data.descricao.trim(),
   };
 }
 
-export async function submitToWeb3Forms(data: FormState): Promise<void> {
-  const response = await fetch(WEB3FORMS_ENDPOINT, {
+export async function submitToAppsScript(data: FormState): Promise<void> {
+  if (!APPS_SCRIPT_URL) {
+    throw new Error('PUBLIC_APPS_SCRIPT_URL não configurada');
+  }
+
+  const response = await fetch(APPS_SCRIPT_URL, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
+      'Content-Type': 'text/plain;charset=utf-8',
     },
-    body: JSON.stringify(buildWeb3FormsPayload(data)),
+    body: JSON.stringify(buildAppsScriptPayload(data)),
   });
 
   const result = (await response.json()) as { success?: boolean; message?: string };
@@ -130,7 +130,7 @@ export function FormAnalise() {
     setLoading(true);
 
     try {
-      await submitToWeb3Forms(data);
+      await submitToAppsScript(data);
     } catch {
       setSubmitError('Não foi possível enviar. Tente novamente em instantes.');
       setLoading(false);
