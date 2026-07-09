@@ -42,10 +42,12 @@ import WhatsappButton from './whatsapp-button.astro';
           <WhatsappButton
             href="/comparacao"
             label="Comparar estratégias"
+            ctaLocation="home_hero"
           />
           <a
             href="/depoimentos"
             class="bg-[#604EE9] py-[15px] px-[35px] rounded-[30px] text-white max-w-max"
+            onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',link_url:this.href,click_text:'Ver depoimentos',cta_location:'home_hero',page_path:window.location.pathname});"
           >
             Ver depoimentos
           </a>

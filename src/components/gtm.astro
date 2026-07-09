@@ -12,13 +12,47 @@
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-824780487"></script>
-<script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'AW-824780487', {
-    'allow_enhanced_conversions': true
+    allow_enhanced_conversions: true
   });
-</script>
 
+  /**
+   * Conversão Ads + evento GTM whatsapp_click.
+   * Usado pelos CTAs Astro (WhatsApp). Retorna false para bloquear navegação até o callback.
+   */
+  function gtag_report_conversion(url, label, location) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'whatsapp_click',
+      link_url: url,
+      click_text: label || undefined,
+      cta_location: location || undefined,
+      page_path: window.location.pathname
+    });
+
+    var redirected = false;
+    var callback = function () {
+      if (redirected) return;
+      redirected = true;
+      if (typeof url != 'undefined') {
+        window.location = url;
+      }
+    };
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion', {
+        send_to: 'AW-824780487/68QoCPeiz4sYEMfNpIkD',
+        event_callback: callback,
+        allow_enhanced_conversions: true
+      });
+      setTimeout(callback, 1200);
+    } else {
+      callback();
+    }
+    return false;
+  }
+</script>

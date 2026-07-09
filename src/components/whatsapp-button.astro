@@ -7,6 +7,8 @@ interface Props {
   message?: string;
   className?: string;
   href?: string;
+  /** Identificador do local do CTA para GTM (ex.: hero, footer). */
+  ctaLocation?: string;
 }
 
 const {
@@ -14,11 +16,15 @@ const {
   message = 'Olá, quero vender mais com anúncios',
   className,
   href: hrefProp,
+  ctaLocation = 'whatsapp_button',
 } = Astro.props;
 
 const whatsappHref = `https://api.whatsapp.com/send?phone=5588999030508&text=${encodeURIComponent(message)}`;
 const href = hrefProp ?? whatsappHref;
 const isInternal = href.startsWith('/');
+const onclickAttr = isInternal
+  ? `window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',link_url:this.href,click_text:${JSON.stringify(label)},cta_location:${JSON.stringify(ctaLocation)},page_path:window.location.pathname});`
+  : `return gtag_report_conversion(this.href, ${JSON.stringify(label)}, ${JSON.stringify(ctaLocation)});`;
 ---
 
 <a
@@ -30,7 +36,7 @@ const isInternal = href.startsWith('/');
     className
   )}
   aria-label={isInternal ? label : `${label} via WhatsApp`}
-  {...(!isInternal && { onclick: 'return gtag_report_conversion(this.href);' })}
+  onclick={onclickAttr}
 >
   {label}
   <div
@@ -40,21 +46,3 @@ const isInternal = href.startsWith('/');
     <ChevronRight class="text-[#151515] size-3.5" />
   </div>
 </a>
-
-{!isInternal && (
-  <script is:inline>
-  function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof(url) != 'undefined') {
-        window.location = url;
-      }
-    };
-    gtag('event', 'conversion', {
-        'send_to': 'AW-824780487/68QoCPeiz4sYEMfNpIkD',
-        'event_callback': callback,
-        'allow_enhanced_conversions': true
-    });
-    return false;
-  }
-  </script>
-)}

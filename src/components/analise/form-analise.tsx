@@ -1,9 +1,15 @@
 import { ChevronDown } from 'lucide-react';
 import { useRef, useState } from 'react';
+import {
+  trackFormStart,
+  trackFormSubmitError,
+  trackGenerateLead,
+  trackWhatsAppClick,
+} from '@/lib/analytics';
 
 const WHATSAPP_PHONE = '5588999030508';
-const GTM_SEND_TO = 'AW-824780487/68QoCPeiz4sYEMfNpIkD';
 const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL as string | undefined;
+const FORM_ID = 'analise_gratuita';
 
 const SEGMENTOS = [
   'Negócio local / Serviços',
@@ -23,12 +29,6 @@ interface FormState {
 }
 
 type FieldErrors = Partial<Record<'nome' | 'telefone', string>>;
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
 
 export function buildAppsScriptPayload(data: FormState) {
   return {
@@ -60,6 +60,17 @@ export async function submitToAppsScript(data: FormState): Promise<void> {
   }
 }
 
+export function formatPhoneBR(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 11);
+  if (digits.length === 0) return '';
+  if (digits.length <= 2) return `(${digits}`;
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+}
+
 export function buildWhatsAppUrl(data: FormState): string {
   const lines = [
     'Olá! Quero minha análise gratuita.',
@@ -76,7 +87,9 @@ export function buildWhatsAppUrl(data: FormState): string {
 export function validate(data: FormState): FieldErrors {
   const errors: FieldErrors = {};
   if (!data.nome.trim()) errors.nome = 'Informe seu nome';
-  if (!data.telefone.trim()) errors.telefone = 'Informe seu telefone';
+  const phoneDigits = data.telefone.replace(/\D/g, '');
+  if (!phoneDigits) errors.telefone = 'Informe seu telefone';
+  else if (phoneDigits.length < 10) errors.telefone = 'Informe um telefone válido';
   return errors;
 }
 
@@ -100,8 +113,16 @@ export function FormAnalise() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const nomeRef = useRef<HTMLInputElement>(null);
   const telefoneRef = useRef<HTMLInputElement>(null);
+  const formStarted = useRef(false);
+
+  const markFormStart = () => {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackFormStart(FORM_ID);
+  };
 
   const update = (field: keyof FormState, value: string) => {
+    markFormStart();
     setData((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -132,8 +153,11 @@ export function FormAnalise() {
     try {
       await submitToAppsScript(data);
     } catch (err) {
+      const missingEnv =
+        err instanceof Error && err.message === 'PUBLIC_APPS_SCRIPT_URL não configurada';
+      trackFormSubmitError(FORM_ID, missingEnv ? 'missing_env' : 'submit_failed');
       setSubmitError(
-        err instanceof Error && err.message === 'PUBLIC_APPS_SCRIPT_URL não configurada'
+        missingEnv
           ? 'Configuração incompleta: defina PUBLIC_APPS_SCRIPT_URL no .env'
           : 'Não foi possível enviar. Tente novamente em instantes.'
       );
@@ -142,23 +166,26 @@ export function FormAnalise() {
     }
 
     const url = buildWhatsAppUrl(data);
-    let redirected = false;
-    const redirect = () => {
-      if (redirected) return;
-      redirected = true;
-      window.location.href = url;
-    };
-
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'conversion', {
-        send_to: GTM_SEND_TO,
-        event_callback: redirect,
-        allow_enhanced_conversions: true,
-      });
-      window.setTimeout(redirect, 1200);
-    } else {
-      redirect();
-    }
+    trackGenerateLead(
+      FORM_ID,
+      {
+        nome: data.nome,
+        telefone: data.telefone,
+      },
+      {
+        onDone: () => {
+          trackWhatsAppClick(url, {
+            label: 'Quero minha análise',
+            location: 'analise_gratuita_form',
+            // Conversão Ads já disparada em generate_lead (com enhanced conversions)
+            skipAdsConversion: true,
+            onDone: () => {
+              window.location.href = url;
+            },
+          });
+        },
+      }
+    );
   };
 
   return (
@@ -215,8 +242,10 @@ export function FormAnalise() {
           className={inputClass}
           placeholder="(88) 99999-0000"
           value={data.telefone}
-          onChange={(e) => update('telefone', e.target.value)}
+          onChange={(e) => update('telefone', formatPhoneBR(e.target.value))}
           onBlur={(e) => handleBlur('telefone', e.target.value)}
+          maxLength={15}
+          autoComplete="tel-national"
           aria-required="true"
           aria-invalid={!!errors.telefone}
           aria-describedby={errors.telefone ? 'telefone-error' : undefined}

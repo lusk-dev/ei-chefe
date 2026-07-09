@@ -56,25 +56,9 @@ const { className = '' } = Astro.props;
       rel="noopener noreferrer"
       class="px-[18px] py-[19.39px] border rounded-full border-white/20 text-white max-w-max"
       aria-label="Contatar Luanderson Rodrigues via WhatsApp"
-      onclick="return gtag_report_conversion(this.href);"
+      onclick="return gtag_report_conversion(this.href, 'Contatar Luanderson', 'card_apresentation');"
     >
       <MoveUpRight class="size-3.5" aria-hidden="true" />
     </a>
   </div>
 </div>
-
-<script is:inline>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-824780487/68QoCPeiz4sYEMfNpIkD',
-      'event_callback': callback,
-      'allow_enhanced_conversions': true
-  });
-  return false;
-}
-</script>
