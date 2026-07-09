@@ -131,8 +131,12 @@ export function FormAnalise() {
 
     try {
       await submitToAppsScript(data);
-    } catch {
-      setSubmitError('Não foi possível enviar. Tente novamente em instantes.');
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error && err.message === 'PUBLIC_APPS_SCRIPT_URL não configurada'
+          ? 'Configuração incompleta: defina PUBLIC_APPS_SCRIPT_URL no .env'
+          : 'Não foi possível enviar. Tente novamente em instantes.'
+      );
       setLoading(false);
       return;
     }
