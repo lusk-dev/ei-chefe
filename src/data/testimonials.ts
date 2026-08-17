@@ -22,7 +22,11 @@ export const testimonials: Testimonial[] = [
       'Aumento considerado de tráfego no site e vendas na loja fisica em Londrina',
     extra:
       'No mês de agosto de 2022, conseguimos um total em vendas de R$11.408,58 com um Roas 6,61',
-    media: { type: 'image', alt: 'Logomarca Jprado Fitness' },
+    media: {
+      type: 'image',
+      alt: 'Foto do post da Jprado Fitness',
+      src: '/jprado-fitness.webp',
+    },
     stagger: 'down',
   },
   {
