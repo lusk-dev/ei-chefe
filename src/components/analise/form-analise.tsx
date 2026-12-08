@@ -11,7 +11,7 @@ const WHATSAPP_PHONE = '5588999030508';
 const APPS_SCRIPT_URL = import.meta.env.PUBLIC_APPS_SCRIPT_URL as string | undefined;
 const FORM_ID = 'analise_gratuita';
 
-const SEGMENTOS = [
+export const SEGMENTOS = [
   'Negócio local / Serviços',
   'E-commerce',
   'Infoproduto',
@@ -20,7 +20,7 @@ const SEGMENTOS = [
   'Outros',
 ];
 
-interface FormState {
+export interface FormState {
   nome: string;
   empresa: string;
   telefone: string;

@@ -1,0 +1,61 @@
+---
+import Hero from '@/components/analise/hero.astro';
+import Identificacao from '@/components/analise/identificacao.astro';
+import ValorReuniao from '@/components/analise/valor-reuniao.astro';
+import { FormAnaliseEtapas } from '@/components/analise/form-analise-etapas.tsx';
+import Reforco from '@/components/analise/reforco.astro';
+import Footer from '@/components/footer.astro';
+import Layout from '@/layouts/Layout.astro';
+import { loadHeroImage } from '@/lib/hero-image';
+
+const heroBg = await loadHeroImage();
+---
+
+<Layout
+  title="Protótipo: análise gratuita em etapas | Ei Chefe Ads"
+  description="Protótipo interno do formulário em etapas da análise gratuita."
+  canonical="https://www.eichefeads.com.br/proto/analise-etapas"
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroBg.src}
+    imagesrcset={heroBg.srcSet.attribute}
+    imagesizes="100vw"
+    type="image/webp"
+    fetchpriority="high"
+  />
+  <div
+    class="fixed top-3 right-3 z-50 rounded-full bg-[#FFA826] text-[#030406] text-xs font-semibold px-3 py-1 shadow-lg pointer-events-none"
+  >
+    Protótipo
+  </div>
+  <Hero />
+  <main class="bg-[#030406] flex flex-col">
+    <Identificacao />
+    <ValorReuniao />
+    <section id="form" class="px-4 py-16 md:py-20 scroll-mt-8">
+      <div class="max-w-[620px] mx-auto w-full flex flex-col gap-8">
+        <div class="flex flex-col gap-3 text-center">
+          <h2 class="text-white text-[28px] md:text-[40px] font-medium leading-[115%]">
+            Solicite sua análise gratuita
+          </h2>
+          <p class="text-[#B8B8C0] text-base md:text-lg">
+            Leva menos de 1 minuto. Vamos usar essas informações para entender
+            seu cenário antes da reunião.
+          </p>
+        </div>
+        <FormAnaliseEtapas client:visible />
+        <ul class="flex flex-col gap-2 text-[#8A8A92] text-sm text-center">
+          <li>Seus dados estão seguros e não serão compartilhados.</li>
+          <li>Entraremos em contato apenas para tratar da sua análise.</li>
+          <li>Vagas limitadas por semana para garantir qualidade no atendimento.</li>
+        </ul>
+      </div>
+    </section>
+    <Reforco />
+    <Footer className="mt-20" />
+  </main>
+</Layout>
