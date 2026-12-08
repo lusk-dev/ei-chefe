@@ -1,10 +1,41 @@
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Ei Chefe Ads | Luanderson Tr\u00e1fego Pago",
-    "url": "https://eichefeads.com.br",
-    "alternateName": "Ei Chefe Ads | Luanderson Tr\u00e1fego Pago",
-    "description": "Ei Chefe Ads | Luanderson Tr\u00e1fego Pago"
-  }
-</script>
+---
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['ProfessionalService', 'Organization'],
+      '@id': 'https://www.eichefeads.com.br/#organization',
+      name: 'Ei Chefe Ads',
+      alternateName: 'Ei Chefe Ads | Luanderson Tráfego Pago',
+      url: 'https://www.eichefeads.com.br/',
+      logo: 'https://www.eichefeads.com.br/favicon-192x192.webp',
+      image: 'https://www.eichefeads.com.br/og-image.jpg',
+      telephone: '+55-88-99903-0508',
+      description:
+        'Gestão de tráfego pago para aumentar vendas e otimizar campanhas.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Av. Ailton Gomes de Alencar, 4900, Lagoa Seca',
+        addressLocality: 'Juazeiro do Norte',
+        addressRegion: 'CE',
+        addressCountry: 'BR',
+      },
+      sameAs: [
+        'https://www.instagram.com/eiluanderson/',
+        'https://x.com/eiluanderson',
+        'https://youtube.com/@eiluanderson',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.eichefeads.com.br/#website',
+      url: 'https://www.eichefeads.com.br/',
+      name: 'Ei Chefe Ads',
+      inLanguage: 'pt-BR',
+      publisher: { '@id': 'https://www.eichefeads.com.br/#organization' },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />

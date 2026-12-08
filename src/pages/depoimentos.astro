@@ -10,10 +10,17 @@ import Layout from '@/layouts/Layout.astro';
 <Layout
   title="Depoimentos | Ei Chefe Ads"
   description="Resultados reais de clientes: tráfego pago, lançamentos e faturamento."
-  canonical="https://eichefeads.com.br/depoimentos"
+  canonical="https://www.eichefeads.com.br/depoimentos"
 >
+  <TestimonialsPageHeader />
   <main class="bg-background">
-    <TestimonialsPageHeader />
+    <section class="px-4 pb-8 md:pb-10" aria-label="Sobre os depoimentos">
+      <p class="mx-auto max-w-3xl text-center text-base leading-relaxed text-[#333]">
+        Cada relato traz o nome, a empresa e o resultado que o cliente apresentou
+        depois da gestão de tráfego pago. Os números abaixo são os que eles
+        mesmos informaram: faturamento, ROAS e volume de vendas.
+      </p>
+    </section>
 
     <section class="px-4 pb-20 md:pb-28" aria-label="Depoimentos de clientes">
       <div

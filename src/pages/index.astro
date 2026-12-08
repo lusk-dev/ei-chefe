@@ -8,30 +8,44 @@ import ImpactHeader from '../components/impact-header.astro';
 import LetMeExplain from '../components/let-me-explain.astro';
 import Metrics from '../components/metrics.astro';
 import Plans from '../components/plans.astro';
+import StructuredData from '../components/structured-data.astro';
 import WhoAmI from '../components/who-am-i.astro';
 import WhyMe from '../components/why-me.astro';
 import Layout from '../layouts/Layout.astro';
+import { loadHeroImage } from '@/lib/hero-image';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const heroBg = await loadHeroImage();
 ---
 
 <Layout>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroBg.src}
+    imagesrcset={heroBg.srcSet.attribute}
+    imagesizes="100vw"
+    type="image/webp"
+    fetchpriority="high"
+  />
+  <StructuredData />
   <Hero />
-  <ImpactHeader
-    className="max-w-[912px] mx-auto w-full xl:pt-[60px] xl:mb-16 mb-16"
-  />
-  <Metrics className="mb-16 md:mb-20 px-4" />
-  <Clients className="px-4 mb-16 md:mb-20" />
-  <LetMeExplain
-    className="max-w-[1629px] mx-auto w-full mb-16 md:mb-20"
-  />
-  <Plans className="pt-16 md:pt-20" />
-  <FormContact />
-  <WhoAmI className="mb-16 md:mb-20" />
-  <WhyMe className="mb-16 md:mb-20 max-w-[1620px] mx-auto" />
-  <FrequentlyAskedQuestions
-    className="mb-16 md:mb-20 max-w-[1620px] mx-auto"
-  />
+  <main>
+    <ImpactHeader
+      className="max-w-[912px] mx-auto w-full xl:pt-[60px] xl:mb-16 mb-16"
+    />
+    <Metrics className="mb-16 md:mb-20 px-4" />
+    <Clients className="px-4 mb-16 md:mb-20" />
+    <LetMeExplain
+      className="max-w-[1629px] mx-auto w-full mb-16 md:mb-20"
+    />
+    <Plans className="pt-16 md:pt-20" />
+    <FormContact />
+    <WhoAmI className="mb-16 md:mb-20" />
+    <WhyMe className="mb-16 md:mb-20 max-w-[1620px] mx-auto" />
+    <FrequentlyAskedQuestions
+      className="mb-16 md:mb-20 max-w-[1620px] mx-auto"
+    />
+  </main>
   <Footer />
 </Layout>

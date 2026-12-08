@@ -3,7 +3,11 @@ interface Props {
   className?: string;
 }
 
+import { Image } from 'astro:assets';
 import { cn } from '@/lib/utils';
+import donuts from '../assets/images/logos/donuts.webp';
+import autonove from '../assets/images/logos/autonove-logo.webp';
+import gai from '../assets/images/logos/gai-logo.webp';
 
 const { className } = Astro.props;
 ---
@@ -28,15 +32,17 @@ const { className } = Astro.props;
     class="max-w-[1620px] mx-auto grid grid-cols-1 md:grid-cols-2 md:auto-cols-[510px] xl:grid-cols-3 gap-10"
   >
     <div class="space-y-8">
-      <img
-        src="/images/logos/donuts.webp"
+      <Image
+        src={donuts}
         alt="Manda Donuts"
-        class="w-full h-[360px] rounded-3xl max-w-[510px]"
+        class="w-full h-[360px] rounded-3xl max-w-[510px] object-cover"
+        widths={[400, 510, 800, 1020]}
+        sizes="(min-width: 1280px) 510px, (min-width: 768px) 50vw, 100vw"
         loading="lazy"
       />
       <div class="space-y-2">
         <h3
-          class="text-[#777777] text-[32px] font-normal leading-[100%] italic"
+          class="text-[#595959] text-[32px] font-normal leading-[100%] italic"
         >
           Manda Donuts
         </h3>
@@ -54,16 +60,18 @@ const { className } = Astro.props;
       </div>
     </div>
     <div class="space-y-8">
-      <img
-        src="/images/logos/autonove-logo.webp"
+      <Image
+        src={autonove}
         alt="Autonove Multimarcas"
-        class="w-full h-[360px] rounded-3xl max-w-[510px]"
+        class="w-full h-[360px] rounded-3xl max-w-[510px] object-cover"
+        widths={[400, 510, 800, 1020]}
+        sizes="(min-width: 1280px) 510px, (min-width: 768px) 50vw, 100vw"
         loading="lazy"
       />
 
       <div class="space-y-2">
         <h3
-          class="text-[#777777] text-[32px] font-normal leading-[100%] italic"
+          class="text-[#595959] text-[32px] font-normal leading-[100%] italic"
         >
           Autonove Multimarcas
         </h3>
@@ -83,15 +91,17 @@ const { className } = Astro.props;
       </div>
     </div>
     <div class="space-y-8">
-      <img
-        src="/images/logos/gai-logo.webp"
+      <Image
+        src={gai}
         alt="Gài Arquitetura e Interiores"
-        class="w-full h-[360px] rounded-3xl max-w-[510px]"
+        class="w-full h-[360px] rounded-3xl max-w-[510px] object-cover"
+        widths={[400, 510, 800, 1020]}
+        sizes="(min-width: 1280px) 510px, (min-width: 768px) 50vw, 100vw"
         loading="lazy"
       />
       <div class="space-y-2">
         <h3
-          class="text-[#777777] text-[32px] font-normal leading-[100%] italic"
+          class="text-[#595959] text-[32px] font-normal leading-[100%] italic"
         >
           Gài Arquitetura e Interiores
         </h3>

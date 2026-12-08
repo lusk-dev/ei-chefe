@@ -11,15 +11,28 @@ import CostOfInaction from '@/components/comparison/cost-of-inaction.astro';
 import FinalCta from '@/components/comparison/final-cta.astro';
 import Footer from '@/components/footer.astro';
 import Layout from '@/layouts/Layout.astro';
+import { loadHeroImage } from '@/lib/hero-image';
+
+const heroBg = await loadHeroImage();
 ---
 
 <Layout
   title="Comparação de Estratégias de Aquisição | Ei Chefe Ads"
   description="Compare indicação, conteúdo orgânico, impulsionamento, tráfego próprio, agências tradicionais e a assessoria da Ei Chefe Ads para decidir a melhor estratégia para seu negócio."
-  canonical="https://eichefeads.com.br/comparacao"
+  canonical="https://www.eichefeads.com.br/comparacao"
 >
-  <main class="flex flex-col gap-20 md:gap-28 lg:gap-32">
-    <ComparisonHero />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroBg.src}
+    imagesrcset={heroBg.srcSet.attribute}
+    imagesizes="100vw"
+    type="image/webp"
+    fetchpriority="high"
+  />
+  <ComparisonHero />
+  <main class="flex flex-col gap-20 md:gap-28 lg:gap-32 pt-20 md:pt-28 lg:pt-32">
     <MarketTable />
     <SoloVsAssessoria />
     <BoostVsStrategy />

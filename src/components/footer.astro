@@ -17,18 +17,16 @@ const { className } = Astro.props;
     <div class="flex flex-col gap-2">
       <img src="/images/logos/ei-chefe-logo.svg" alt="eiChefe Logo" width="163" height="53" />
       <div class="flex flex-col gap-4">
-        <div>
-          <p
-            class="text-white/50 text-[32px] font-light italic leading-[115.99999999999999%] text-right"
+        <h2 class="text-right leading-[115.99999999999999%]">
+          <span
+            class="block text-white/50 text-[32px] font-light italic"
           >
             Vamos começar
-          </p>
-          <h2
-            class="text-white text-[56px] font-normal text-right leading-[115.99999999999999%]"
-          >
+          </span>
+          <span class="block text-white text-[56px] font-normal">
             seu projeto
-          </h2>
-        </div>
+          </span>
+        </h2>
 
         <WhatsappButton ctaLocation="footer" />
       </div>

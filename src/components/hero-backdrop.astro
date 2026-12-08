@@ -1,0 +1,23 @@
+---
+import { loadHeroImage } from '@/lib/hero-image';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'object-right' } = Astro.props;
+const heroBg = await loadHeroImage();
+---
+
+<img
+  src={heroBg.src}
+  srcset={heroBg.srcSet.attribute}
+  sizes="100vw"
+  alt=""
+  width={heroBg.attributes.width}
+  height={heroBg.attributes.height}
+  loading="eager"
+  fetchpriority="high"
+  decoding="async"
+  class:list={['pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover', className]}
+/>

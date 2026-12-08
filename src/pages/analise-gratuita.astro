@@ -6,15 +6,28 @@ import { FormAnalise } from '@/components/analise/form-analise.tsx';
 import Reforco from '@/components/analise/reforco.astro';
 import Footer from '@/components/footer.astro';
 import Layout from '@/layouts/Layout.astro';
+import { loadHeroImage } from '@/lib/hero-image';
+
+const heroBg = await loadHeroImage();
 ---
 
 <Layout
   title="Solicite sua Análise Gratuita | Ei Chefe Ads"
   description="Descubra onde você está perdendo dinheiro nas suas campanhas e como escalar resultados com o mesmo investimento. Solicite uma análise gratuita das suas campanhas de tráfego pago."
-  canonical="https://eichefeads.com.br/analise-gratuita"
+  canonical="https://www.eichefeads.com.br/analise-gratuita"
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroBg.src}
+    imagesrcset={heroBg.srcSet.attribute}
+    imagesizes="100vw"
+    type="image/webp"
+    fetchpriority="high"
+  />
+  <Hero />
   <main class="bg-[#030406] flex flex-col">
-    <Hero />
     <Identificacao />
     <ValorReuniao />
     <section id="form" class="px-4 py-16 md:py-20 scroll-mt-8">

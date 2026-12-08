@@ -3,7 +3,11 @@ interface Props {
   className?: string;
 }
 
+import { Image } from 'astro:assets';
 import { cn } from '@/lib/utils';
+import pillWho from '../assets/images/piil-who.webp';
+import pillTe from '../assets/images/pill-te.webp';
+import pillHelp from '../assets/images/pill-help.webp';
 import CardApresentation from './card-apresentation.astro';
 
 const { className } = Astro.props;
@@ -16,26 +20,29 @@ const { className } = Astro.props;
   )}
 >
   <div class="flex flex-col items-center xl:flex-row max-w-[1440px] w-full">
-    <img
-      src="/images/piil-who.webp"
+    <Image
+      src={pillWho}
       alt=""
-      height="190"
-      width="480"
-      class="max-w-[480px] w-full max-h-[190px]"
+      class="max-w-[480px] w-full max-h-[190px] object-contain"
+      widths={[480, 960]}
+      sizes="(min-width: 1280px) 480px, 100vw"
+      loading="lazy"
     />
-    <img
-      src="/images/pill-te.webp"
+    <Image
+      src={pillTe}
       alt=""
-      height="190"
-      width="480"
-      class="max-w-[480px] w-full max-h-[190px]"
+      class="max-w-[480px] w-full max-h-[190px] object-contain"
+      widths={[480, 960]}
+      sizes="(min-width: 1280px) 480px, 100vw"
+      loading="lazy"
     />
-    <img
-      src="/images/pill-help.webp"
+    <Image
+      src={pillHelp}
       alt=""
-      height="190"
-      width="480"
-      class="max-w-[480px] w-full max-h-[190px]"
+      class="max-w-[480px] w-full max-h-[190px] object-contain"
+      widths={[480, 960]}
+      sizes="(min-width: 1280px) 480px, 100vw"
+      loading="lazy"
     />
   </div>
   <div class="flex flex-col gap-12 xl:flex-row lg:items-center w-full">

@@ -1,26 +1,48 @@
 ---
 import StarIcon from '@lucide/astro/icons/star';
-import { Image } from 'astro:assets';
-import bgHero from '../assets/bg-hero.webp';
-import eiChefeLogo from '../assets/logos/ei-chefe-logo.svg';
 import CardApresentation from './card-apresentation.astro';
+import HeroBackdrop from './hero-backdrop.astro';
 import WhatsappButton from './whatsapp-button.astro';
 ---
 
-<div
-  class="pt-[101px] pb-[434px] px-4 flex flex-col gap-12 md:pb-[240px]"
-  style="background-image: url(/images/bg-hero.webp); background-size: cover; background-position-x: right;"
+<header
+  class="relative isolate overflow-hidden pt-[101px] pb-[434px] px-4 flex flex-col gap-12 md:pb-[240px]"
 >
-  <div class="max-w-[1620px] mx-auto w-full space-y-4">
+  <HeroBackdrop />
+  <div class="relative z-10 max-w-[1620px] mx-auto w-full space-y-4">
     <div class="flex flex-col gap-12 xl:flex-row">
       <div class="flex flex-col gap-8 max-w-[958px] w-full">
-        <img
-          src="/images/logos/ei-chefe-logo.svg"
-          alt="eiChefe Logo"
-          width="163"
-          height="53"
-          loading="eager"
-        />
+        <nav class="flex flex-col items-start gap-4" aria-label="Principal">
+          <a href="/">
+            <img
+              src="/images/logos/ei-chefe-logo.svg"
+              alt="eiChefe Logo"
+              width="163"
+              height="53"
+              loading="eager"
+            />
+          </a>
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white">
+            <li>
+              <a href="/depoimentos" class="underline-offset-4 hover:underline">
+                Depoimentos
+              </a>
+            </li>
+            <li>
+              <a
+                href="/analise-gratuita"
+                class="underline-offset-4 hover:underline"
+              >
+                Análise gratuita
+              </a>
+            </li>
+            <li>
+              <a href="/comparacao" class="underline-offset-4 hover:underline">
+                Comparar estratégias
+              </a>
+            </li>
+          </ul>
+        </nav>
         <h1
           class="text-white text-[48px] leading-[100%] font-medium md:text-[98px]"
         >
@@ -40,16 +62,16 @@ import WhatsappButton from './whatsapp-button.astro';
         </div>
         <div class="flex flex-col gap-4 md:flex-row">
           <WhatsappButton
-            href="/comparacao"
-            label="Comparar estratégias"
+            href="/analise-gratuita"
+            label="Começar agora"
             ctaLocation="home_hero"
           />
           <a
-            href="/depoimentos"
+            href="/comparacao"
             class="bg-[#604EE9] py-[15px] px-[35px] rounded-[30px] text-white max-w-max"
-            onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',link_url:this.href,click_text:'Ver depoimentos',cta_location:'home_hero',page_path:window.location.pathname});"
+            onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',link_url:this.href,click_text:'Comparar estratégias',cta_location:'home_hero',page_path:window.location.pathname});"
           >
-            Ver depoimentos
+            Comparar estratégias
           </a>
         </div>
       </div>
@@ -66,4 +88,4 @@ import WhatsappButton from './whatsapp-button.astro';
       <div class="h-px w-full bg-[#DEE2E6]"></div>
     </div>
   </div>
-</div>
+</header>
